@@ -34,7 +34,7 @@ data Ability = Ability {
 } deriving stock (Eq, Show, Generic)
 
 
-{- | Return the number of opcodes in a spell ability. -}
+{- | Return the number of opcodes in a spell ability as an @'Integral' a@. -}
 {-# INLINE opCount #-}
 opCount :: forall a . Integral a => Ability -> a
 opCount = fromIntegral @Int @a . length . view #opcodes

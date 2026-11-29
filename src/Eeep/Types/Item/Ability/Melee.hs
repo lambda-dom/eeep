@@ -69,14 +69,14 @@ melee = prism' construct match
 
         match :: (Word8, Word8, Word8) -> Maybe Melee
         match (m, n, p) =
-            if m <= 100 && n <= 100 && p <= 100 && (m + n + p == 100 || (m == 0 && n == 0 && p == 0))
+            if m <= 100 && n <= 100 && p <= 100 && (m + n + p == 100 || (m + n + p == 0))
             then Just $ Melee m n p
             else Nothing
 
 
 {- | Decode a t'Melee'. -}
 {-# INLINE decode #-}
-decode :: Parsers.Binary s => Parser s (InputError :+: Error) Melee
+decode :: Parsers.Binary b s => Parser s (InputError :+: Error) Melee
 decode = do
     m <- first Left Parsers.word8
     _ <- first absurd $ skipN 1

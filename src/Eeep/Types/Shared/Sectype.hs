@@ -52,7 +52,7 @@ sectype = coercedTo
 
 {- | Decode a t'Sectype'. -}
 {-# INLINE decode #-}
-decode :: Parsers.Binary s => Parser s InputError Sectype
+decode :: Parsers.Binary b s => Parser s InputError Sectype
 decode = fmap (review sectype) Parsers.word8
 
 {- | Encode a t'Sectype'. -}

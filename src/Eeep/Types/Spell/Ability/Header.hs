@@ -31,7 +31,6 @@ import Data.Word (Word8, Word16)
 import Optics.Core ((%), (^.), review, coercedTo, _1, _2)
 
 -- non-Hackage libraries.
-import Data.MonoFoldable (MonoFoldable)
 import Data.Word.Optics (word16ToInt)
 import Trisagion.Utils.Either ((:+:))
 import Trisagion.Parser (Parser)
@@ -88,9 +87,7 @@ data Header = Header {
 
 {- | Parser for the spell ability @t'Header'@ type. -}
 {-# INLINEABLE decode #-}
-decode
-    :: (Parsers.Binary s, MonoFoldable Word8 s)
-    => Parser s (InputError :+: Error) (Header, Int)
+decode :: Parsers.Binary b s => Parser s (InputError :+: Error) (Header, Int)
 decode = do
     _          <- first absurd $ skipN 2
     location   <- first (fmap (review $ #_LocationError % coercedTo)) Location.decode

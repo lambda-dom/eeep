@@ -80,7 +80,7 @@ launcher = prism' construct match
 
 {- | Decode a t'Launcher'. -}
 {-# INLINE decode #-}
-decode :: Parsers.Binary s => Parser s (InputError :+: Error) Launcher
+decode :: Parsers.Binary b s => Parser s (InputError :+: Error) Launcher
 decode = validate (validator Error (preview launcher)) Parsers.word8
 
 {- | Encode a t'Launcher'. -}

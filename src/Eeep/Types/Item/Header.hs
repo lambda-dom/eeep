@@ -32,7 +32,6 @@ import Data.ByteString.Short (ShortByteString)
 import Optics.Core ((%), (^.), coercedTo, review, _1, _2, _3, _4)
 
 -- non-Hackage libraries.
-import Data.MonoFoldable (MonoFoldable (..))
 import Trisagion.Utils.Either ((:+:))
 import Trisagion.Parser (Parser)
 import Trisagion.Parsers.IStream (InputError)
@@ -113,7 +112,7 @@ data Header = Header {
 
 {- | Parser for the item @t'Header'@ type. -}
 {-# INLINEABLE decode #-}
-decode :: (Parsers.Binary s, MonoFoldable Word8 s) => Parser s (InputError :+: Error) Header
+decode :: Parsers.Binary b s => Parser s (InputError :+: Error) Header
 decode = do
     name            <- first Left Strref.decode
     nameId          <- first Left Strref.decode

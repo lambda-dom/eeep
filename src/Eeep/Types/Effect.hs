@@ -36,7 +36,6 @@ import Data.Word (Word8, Word16, Word32)
 import Optics.Core ((%), (^.), review, coercedTo, preview, view, _1, _2)
 
 -- non-Hackage libraries.
-import Data.MonoFoldable (MonoFoldable (..))
 import Trisagion.Utils.Either ((:+:))
 import qualified Trisagion.Parsers.Binary as Parsers (Binary (..))
 import Trisagion.Parser (Parser, throw)
@@ -120,7 +119,7 @@ data Effect = Effect {
 
 {- | Parser for the @t'Effect'@ signature. -}
 {-# INLINE signature #-}
-signature :: Parsers.Binary s => Parser s (InputError :+: Error) ()
+signature :: Parsers.Binary b s => Parser s (InputError :+: Error) ()
 signature =
     first
         (fmap (\ (ValidationError n) -> SignatureError n))
@@ -129,7 +128,7 @@ signature =
 
 -- | Parser for t'Probability'. Not exported.
 {-# INLINE probParser #-}
-probParser :: Parsers.Binary s => Parser s (InputError :+: Error) Probability
+probParser :: Parsers.Binary b s => Parser s (InputError :+: Error) Probability
 probParser = do
     upper <- first Left Parsers.word8
     _     <- first absurd $ skipN 1
@@ -142,7 +141,7 @@ probParser = do
 
 {- | Parser for an embedded @t'Effect'@. -}
 {-# INLINEABLE decodeBody #-}
-decodeBody :: (Parsers.Binary s, MonoFoldable Word8 s) => Parser s (InputError :+: Error) Effect
+decodeBody :: Parsers.Binary b s => Parser s (InputError :+: Error) Effect
 decodeBody = do
     optype       <- first (fmap (review $ #_OpTypeError % coercedTo)) OpType.decode
     _            <- first absurd $ skipN 2
@@ -182,7 +181,7 @@ decodeBody = do
 
 {- | Parser for a file @t'Effect'@. -}
 {-# INLINE decode #-}
-decode :: (Parsers.Binary s, MonoFoldable Word8 s) => Parser s (InputError :+: Error) Effect
+decode :: Parsers.Binary b s => Parser s (InputError :+: Error) Effect
 decode = do
     _ <- signature
     _ <- first absurd $ skipN 8
