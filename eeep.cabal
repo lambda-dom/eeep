@@ -110,4 +110,6 @@ library
         Eeep.Types.Item.Header
         Eeep.Types.Item.Ability
         Eeep.Types.Item
+        -- Eeep.IStreams.Lines
+        -- Eeep.Types.Ids.Parsers
         Eeep.IO

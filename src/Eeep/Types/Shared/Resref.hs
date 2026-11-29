@@ -118,6 +118,7 @@ toShort (Resref xs) = xs
 {- | Validate a 'Char' as a valid t'Resref' char.
 
 === __Examples:__
+
 >>> isResrefChar ' '
 True
 
@@ -136,7 +137,7 @@ isResrefChar c = isAscii c && not (isControl c) && c /= '\\' && c /= '/' && c /=
 
 {- | Decode a t'Resref'. -}
 {-# INLINE decode #-}
-decode :: (MonoFoldable Word8 s, Parsers.Binary s) => Parser s InputError Resref
+decode :: Parsers.Binary b s => Parser s InputError Resref
 decode = fmap (Resref . Short.takeWhile (/= 0)) (Parsers.shortBytes $ takeExact 8)
 
 {- | Encode a t'Resref'. -}

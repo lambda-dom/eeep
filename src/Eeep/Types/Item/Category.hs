@@ -52,7 +52,7 @@ category = coercedTo
 
 {- | Decode a t'Category'. -}
 {-# INLINE decode #-}
-decode :: Parsers.Binary s => Parser s InputError Category
+decode :: Parsers.Binary b s => Parser s InputError Category
 decode = fmap (review category) Parsers.word16Le
 
 {- | Encode a t'Category'. -}

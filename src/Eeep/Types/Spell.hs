@@ -38,7 +38,6 @@ import Data.Vector.Strict (Vector, fromListN)
 import Optics.Core ((^.), (%), (^..), view, folded, toListOf)
 
 -- non-Hackage libraries.
-import Data.MonoFoldable (MonoFoldable (..))
 import Trisagion.Utils.Either ((:+:))
 import Trisagion.Parser (Parser)
 import Trisagion.Parsers.Combinators (repeatN)
@@ -100,7 +99,7 @@ opCount = fromIntegral @Int @a . length . view #opcodes
 
 {- | Parser for the @t'Spell'@ signature. -}
 {-# INLINE signature #-}
-signature :: Parsers.Binary s => Parser s (InputError :+: Error) ()
+signature :: Parsers.Binary b s => Parser s (InputError :+: Error) ()
 signature =
     first
         (fmap (\ (ValidationError n) -> SignatureError n))
@@ -108,7 +107,7 @@ signature =
 
 -- | Parser for the table information of a spell header. Not exported.
 {-# INLINEABLE decodeStatic #-}
-decodeStatic :: Parsers.Binary s => Parser s InputError (Int, Int)
+decodeStatic :: Parsers.Binary b s => Parser s InputError (Int, Int)
 decodeStatic = do
         -- Note: Header offset, opcode table offset and casting opcode offset can all be computed. 
         _        <- first absurd $ skipN 4
@@ -120,7 +119,7 @@ decodeStatic = do
 
 {- | Parser for the @t'Spell'@ type. -}
 {-# INLINEABLE decode #-}
-decode :: (Parsers.Binary s, MonoFoldable Word8 s) => Parser s (InputError :+: Error) Spell
+decode :: Parsers.Binary b s => Parser s (InputError :+: Error) Spell
 decode = do
         _      <- signature
         header <- first (fmap HeaderError) SpellHeader.decode

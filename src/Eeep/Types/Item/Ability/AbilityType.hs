@@ -50,7 +50,7 @@ newtype Error = Error Word8
 
 note(s):
 
-    * As per the IESDP, None crashes the game for item abilities.
+    * As per the IESDP, None (index @0@) crashes the game for item abilities.
 -}
 data AbilityType
     = Melee
@@ -74,7 +74,7 @@ abilityType = prism' construct match
 
 {- | Decode a t'AbilityType'. -}
 {-# INLINE decode #-}
-decode :: Parsers.Binary s => Parser s (InputError :+: Error) AbilityType
+decode :: Parsers.Binary b s => Parser s (InputError :+: Error) AbilityType
 decode = validate (validator Error (preview abilityType)) Parsers.word8
 
 {- | Encode a t'AbilityType'. -}

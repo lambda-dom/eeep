@@ -19,6 +19,11 @@ module Eeep.Types.Shared.Ability.Target (
     encode,
 ) where
 
+
+-- $setup
+-- >>> import Optics.Core
+
+
 -- Imports.
 -- Base.
 import Data.Functor.Contravariant (Contravariant (..))
@@ -63,7 +68,23 @@ data Target
     deriving stock (Eq, Ord, Enum, Bounded, Ix, Show)
 
 
-{- | Prism for the @t'Target'@ type. -}
+{- | Prism for the @t'Target'@ type.
+
+
+=== __Examples:__
+
+>>> preview target 5
+Just Caster
+
+>>> preview target 6
+Nothing
+
+>>> preview target 7
+Just InstantCaster
+
+>>> preview target 8
+Nothing
+-}
 {-# INLINE target #-}
 target :: Prism' Word8 Target
 target = prism' construct match
@@ -87,7 +108,7 @@ target = prism' construct match
 
 {- | Decode a t'Target'. -}
 {-# INLINE decode #-}
-decode :: Parsers.Binary s => Parser s (InputError :+: Error) Target
+decode :: Parsers.Binary b s => Parser s (InputError :+: Error) Target
 decode = validate (validator Error (preview target)) Parsers.word8
 
 {- | Encode a t'Target'. -}
