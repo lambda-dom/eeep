@@ -25,7 +25,7 @@ import Trisagion.IStreams.Chars (Chars (..))
 import Trisagion.Parser (Parser)
 import Trisagion.Parsers.Combinators (validate)
 import Trisagion.Parsers.IStream (InputError, ValidationError (..), one)
-import Trisagion.Parsers.Char (spaces, positive, notSpaces)
+import Trisagion.Parsers.Char (spaces, positive, spaces1, notSpaces1)
 
 -- Package.
 import Eeep.IStreams.Lines (Lines)
@@ -43,7 +43,7 @@ row :: Parser (Chars ByteString) (InputError :+: ValidationError Char) (Int, Byt
 row = do
     _        <- first absurd spaces
     n        <- positive
-    _        <- first absurd spaces
-    Chars xs <- first absurd notSpaces
+    _        <- spaces1
+    Chars xs <- notSpaces1
     _        <- first absurd spaces
     pure (fromIntegral n, xs)

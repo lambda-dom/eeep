@@ -16,4 +16,4 @@ source-repository-package
 source-repository-package
     type: git
     location: https://github.com/lambda-dom/trisagion
-    tag: 983ded2a5f163163babc3bb64ba217f059ead10c
+    tag: 2cdee934fbb2b11c815e27672536c57ea9a9fb61
