@@ -10,9 +10,6 @@ module Eeep.IStreams.Lines (
 
     -- ** Constructors.
     initialize,
-
-    -- ** Functions.
-    unconsL,
 ) where
 
 -- Imports.
@@ -20,6 +17,9 @@ module Eeep.IStreams.Lines (
 import Data.ByteString (ByteString)
 
 -- non-Hackage libraries.
+import Data.MonoFunctor (MonoFunctor (..))
+import Trisagion.IStream (IStream (..))
+import Trisagion.HasOffset (HasOffset (..))
 import Trisagion.IStreams.Chars (Chars (..))
 import Trisagion.Parser (parse)
 import Trisagion.Parsers.Char (line)
@@ -30,12 +30,24 @@ data Lines = Lines {-# UNPACK #-} !Int !(Chars ByteString)
     deriving stock (Eq, Show)
 
 
--- | The uncons function.
-unconsL :: Lines -> Maybe (ByteString, Lines)
-unconsL (Lines n xs) = let p = parse line xs in
-    case p of
-        Left  _             -> Nothing
-        Right (Chars x, ys) -> Just $ (x, Lines (succ n) ys)
+-- Instances.
+instance MonoFunctor (Chars ByteString) Lines where
+    {-# INLINE monomap #-}
+    monomap :: (Chars ByteString -> Chars ByteString) -> Lines -> Lines
+    monomap f (Lines n xs) = Lines n (f xs)
+
+instance HasOffset Lines where
+    {-# INLINE offset #-}
+    offset :: Lines -> Int
+    offset (Lines n _) = n
+
+instance IStream (Chars ByteString) Lines where
+    {-# INLINE uncons #-}
+    uncons :: Lines -> Maybe (Chars ByteString, Lines)
+    uncons (Lines n xs) =
+        case parse line xs of
+            Left  _       -> Nothing
+            Right (x, ys) -> Just $ (x, Lines (succ n) ys)
 
 
 {- | Initialize a t'Lines' stream. -}
